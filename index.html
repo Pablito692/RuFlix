@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d18">
+  <meta name="description" content="RuFlix — découvrez des films et vidéos à regarder gratuitement et légalement.">
+  <title>RuFlix — Films & Séries</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RuFlix, accueil"><span class="brand-mark">R</span>uFlix<span class="brand-dot">.</span></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-link active" data-filter="Tous">Accueil</button>
+      <button class="nav-link" data-filter="Film">Films</button>
+      <button class="nav-link" data-filter="Série">Séries</button>
+    </nav>
+    <div class="header-actions">
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Rechercher..." aria-label="Rechercher un titre">
+      </label>
+      <span class="free-pill"><i></i> Gratuit</span>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LE CINÉMA À PORTÉE DE CLIC</div>
+        <p class="hero-kicker">BIENVENUE SUR</p>
+        <h1>Ru<span>Flix</span></h1>
+        <p class="hero-copy">Des histoires à découvrir. Des univers à explorer.<br>Tout simplement, gratuitement.</p>
+        <div class="hero-meta"><span class="meta-tag">À LA UNE</span><span>Catalogue de démonstration</span><span>•</span><span>Sans inscription</span></div>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="exploreBtn"><span>▶</span> Explorer le catalogue</button>
+          <button class="btn btn-ghost" id="aboutBtn">À propos</button>
+        </div>
+      </div>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-bottom-line"></div>
+    </section>
+
+    <section class="content-section" id="catalogue">
+      <div class="section-heading">
+        <div><p class="section-overline">À VOUS DE CHOISIR</p><h2>Explorer <span>RuFlix</span></h2></div>
+        <p class="results-count" id="resultsCount"></p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab selected" data-filter="Tous">Tout voir</button>
+          <button class="filter-tab" data-filter="Film">Films</button>
+          <button class="filter-tab" data-filter="Série">Séries</button>
+        </div>
+        <label class="sort-label">Trier par
+          <select id="sortSelect"><option value="featured">À découvrir</option><option value="title">Titre A–Z</option><option value="year">Année</option></select>
+        </label>
+      </div>
+      <div class="genre-row" id="genreRow" aria-label="Filtrer par genre"></div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Aucun résultat</h3><p>Essaie un autre titre ou une autre catégorie.</p><button class="btn btn-ghost" id="resetBtn">Réinitialiser les filtres</button></div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature"><span class="feature-icon">◈</span><div><h3>Sans inscription</h3><p>Ouvre le site et explore le catalogue.</p></div></div>
+      <div class="feature"><span class="feature-icon">▣</span><div><h3>Sur tous les écrans</h3><p>Ordinateur, tablette et mobile.</p></div></div>
+      <div class="feature"><span class="feature-icon">✦</span><div><h3>Contenus autorisés</h3><p>Regarde des vidéos libres ou licenciées.</p></div></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">R</span>uFlix<span class="brand-dot">.</span></a>
+    <p>Une plateforme de découverte vidéo indépendante.</p>
+    <p class="footer-small">RuFlix n'héberge aucune vidéo. Les contenus doivent être diffusés avec les autorisations nécessaires.</p>
+    <span class="copyright">© <span id="yearNow"></span> RuFlix</span>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="detail-modal">
+      <button class="close-btn" data-close="detailModal" aria-label="Fermer">×</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-info">
+        <p class="section-overline" id="modalType"></p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p id="modalDescription"></p>
+        <div class="modal-actions"><button class="btn btn-primary" id="playBtn">▶ Regarder</button><button class="btn btn-ghost" data-close="detailModal">Fermer</button></div>
+        <p class="license-note" id="licenseNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="playerModal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+    <div class="player-modal">
+      <button class="close-btn player-close" data-close="playerModal" aria-label="Fermer">×</button>
+      <div class="video-frame"><video id="videoPlayer" controls playsinline preload="metadata"></video></div>
+      <div class="player-caption"><strong id="playerTitle">Lecture</strong><span>Utilise Échap ou le bouton × pour fermer.</span></div>
+      <p class="player-warning">Le lecteur lit uniquement l'adresse vidéo autorisée configurée pour ce contenu. RuFlix ne fournit pas de films protégés.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="about-modal">
+      <button class="close-btn" data-close="aboutModal" aria-label="Fermer">×</button>
+      <p class="section-overline">À PROPOS</p><h2 id="aboutTitle">Bienvenue sur <span>RuFlix</span></h2>
+      <p>RuFlix est une interface de catalogue vidéo gratuite, sans compte utilisateur. Le projet est fourni comme modèle personnalisable.</p>
+      <p>Ajoute uniquement des vidéos du domaine public, sous licence ouverte compatible, ou pour lesquelles tu possèdes les droits de diffusion. Vérifie les conditions de chaque œuvre dans les pays où ton site est accessible.</p>
+      <button class="btn btn-primary" data-close="aboutModal">J'ai compris</button>
+    </div>
+  </div>
+</body>
+</html>
